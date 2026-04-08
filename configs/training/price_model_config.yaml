@@ -1,0 +1,57 @@
+# 电价预测模型配置
+
+# 特征表与预测表路径（相对项目根或 processed/features_engineered/price）
+data:
+  features_dir: "processed/features_engineered/price"
+  prediction_table_d14: "prediction_table_d14.parquet"
+  prediction_table_monthly: "prediction_table_monthly.parquet"
+  prediction_table_da_vs_rt: "prediction_table_da_vs_rt.parquet"
+
+# 时序划分（按日期）
+split:
+  train_ratio: 0.6
+  val_ratio: 0.2
+  test_ratio: 0.2
+
+# 回归任务（D+1~D+4 日前、下月平均日前）
+models:
+  lightgbm:
+    objective: "regression"
+    metric: "mape"
+    boosting_type: "gbdt"
+    num_leaves: 31
+    learning_rate: 0.05
+    n_estimators: 1000
+    early_stopping_rounds: 50
+    verbosity: -1
+  xgboost:
+    objective: "reg:squarederror"
+    eval_metric: "mape"
+    learning_rate: 0.05
+    max_depth: 6
+    n_estimators: 1000
+    early_stopping_rounds: 50
+
+# 分类任务（日前 vs 实时谁更高）
+models_classification:
+  lightgbm:
+    objective: "binary"
+    metric: "binary_logloss"
+    boosting_type: "gbdt"
+    num_leaves: 31
+    learning_rate: 0.05
+    n_estimators: 500
+    early_stopping_rounds: 30
+    verbosity: -1
+  xgboost:
+    objective: "binary:logistic"
+    eval_metric: "logloss"
+    learning_rate: 0.05
+    max_depth: 6
+    n_estimators: 500
+    early_stopping_rounds: 30
+
+# 输出
+output:
+  models_dir: "models/price_models"
+  metrics_dir: "outputs/metrics/price"

@@ -1,0 +1,20 @@
+# 负荷特征工程配置
+
+# 数据路径配置
+data_dir: "processed/load_data"
+loader:
+  external_data_path: "data/external"
+
+# 特征分析器配置
+analyzer:
+  output_dir: "outputs/visualizations"
+
+# 特征工程器配置（D-5 数据滞后：当天只能拿到 D-5 日及更早的数据）
+engineer:
+  data_latency_days: 5  # 数据滞后天数
+  lag_days: [5, 6, 7]   # 滞后天数，必须 >= data_latency_days
+  rolling_windows: [7, 30]  # 滚动窗口（天）
+
+# 输出目录
+features_output_dir: "processed/features_engineered/load"
+analysis_output_dir: "outputs/metrics/load"

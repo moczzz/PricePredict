@@ -1,0 +1,53 @@
+# 统一负荷预测模型训练配置（LightGBM & XGBoost）
+
+# 数据路径
+features:
+  market_features_path: "processed/features_engineered/load/market_features.parquet"
+  company_features_path: "processed/features_engineered/load/company_features.parquet"
+
+# 训练配置（市场+企业共用一个模型，使用长表特征）
+training:
+  target_column: "load"
+  time_column: "datetime"
+  # 数据滞后配置：当天只能拿到 D-5，则填 5
+  data_latency_days: 5
+  # 按时间排序后切分，最后20%作为验证集
+  val_ratio: 0.2
+  random_seed: 42
+  # 是否对企业数据进行下采样（0~1之间，1表示不下采样）
+  company_sample_ratio: 1.0
+  # 统一样本上限，避免内存溢出（0 表示不限制，建议先设为 2_000_000）
+  max_samples: 2000000
+  # 是否对目标做归一化（市场与企业使用不同的缩放系数）
+  normalize_target: true
+  # 统调负荷目标缩放系数（大约 1e5 量级）
+  market_target_scale: 100000.0
+  # 企业负荷目标缩放系数（大约 1e1 量级）
+  company_target_scale: 10.0
+
+# LightGBM参数
+lightgbm:
+  learning_rate: 0.02
+  num_leaves: 127
+  objective: "regression"
+  metric: "rmse"
+  feature_fraction: 0.8
+  bagging_fraction: 0.9
+  bagging_freq: 4
+  max_depth: -1
+  n_estimators: 2000
+  early_stopping_rounds: 100
+
+# XGBoost参数
+xgboost:
+  learning_rate: 0.02
+  max_depth: 8
+  subsample: 0.9
+  colsample_bytree: 0.8
+  n_estimators: 2000
+  reg_lambda: 1.0
+  reg_alpha: 0.0
+  objective: "reg:squarederror"
+  tree_method: "hist"
+  early_stopping_rounds: 100
+

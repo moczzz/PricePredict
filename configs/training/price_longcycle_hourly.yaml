@@ -1,0 +1,42 @@
+data:
+  # 小时级电价长表（来自 scripts/data_processing/01_process_price_data.py）
+  price_hourly_path: processed/price_data/price_cleaned.parquet
+
+training:
+  time_column: datetime
+  target_column: 日前电价
+
+  # 每次预测时数据截至 D-5 12:00
+  data_latency_days: 5
+  cutoff_hour: 12
+
+  # 按时间顺序切验证集比例
+  val_ratio: 0.2
+  random_seed: 42
+
+  # 折中方案：节假日模型用全量训练，但对节假日样本加权
+  holiday_model_use_all_samples: true
+  holiday_sample_weight: 5.0
+  non_holiday_sample_weight: 1.0
+
+prediction:
+  # 预测未来月数：可取 1/2/3
+  horizon_months: 3
+
+output:
+  models_dir: models/price_models/longcycle_hourly
+  predictions_dir: outputs/predictions/price_longcycle_hourly
+  metrics_dir: outputs/metrics/price_longcycle_hourly
+
+lightgbm:
+  learning_rate: 0.03
+  num_leaves: 127
+  max_depth: -1
+  feature_fraction: 0.9
+  bagging_fraction: 0.9
+  bagging_freq: 4
+  objective: regression
+  metric: rmse
+  n_estimators: 4000
+  early_stopping_rounds: 200
+

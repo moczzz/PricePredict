@@ -1,0 +1,26 @@
+# 电价特征工程配置
+
+data_dir: "processed/price_data"
+# 外部数据：广州市天河区小时气温，合并为日粒度（日均/最低/最高）后作为特征
+external_data_path: "data/external"
+temperature_file: "hourly_temperature_2023_2025.csv"
+temperature_region: "广州市天河区"
+temperature_datetime_col: "datetime"
+temperature_value_col: "temp"
+
+engineer:
+  data_latency_days: 5        # 数据滞后：预测日 D 只能看到 D-5 之前的数据
+  lag_days: [1, 2, 3, 7]      # 滞后天数
+  rolling_windows: [7, 14, 30] # 滚动窗口（天）
+
+# 预测目标
+targets:
+  # D+1 ~ D+4 日前电价（日均价）
+  horizons_days: [1, 2, 3, 4]
+  # 下月平均日前：用本月 1~15 日数据预测下月日均日前
+  monthly_cutoff_day: 15
+  # D+1~D+4 日前 vs 实时谁更高：1=日前>实时，0=否则
+  da_vs_rt_horizons: [1, 2, 3, 4]
+
+features_output_dir: "processed/features_engineered/price"
+metrics_output_dir: "outputs/metrics/price"

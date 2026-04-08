@@ -1,0 +1,43 @@
+features:
+  # 输入特征（长表），默认使用全市场特征；企业可按需扩展
+  market_features_path: processed/features_engineered/load/market_features.parquet
+
+training:
+  time_column: datetime
+  target_column: load
+
+  # 预测时点 D：默认脚本用“今天(本地)”
+  data_latency_days: 5
+  cutoff_hour: 12
+
+  # 训练集最大样本（0 表示不限制）
+  max_samples: 0
+  random_seed: 42
+
+  # 按时间顺序划分验证集比例
+  val_ratio: 0.2
+
+  # 训练粒度：把 15min 聚合到小时（mean）
+  hourly_agg: mean
+
+prediction:
+  # 预测未来月数：可取 1/2/3
+  horizon_months: 3
+
+output:
+  models_dir: models/load_models/longcycle_hourly
+  predictions_dir: outputs/predictions/load_longcycle_hourly
+  metrics_dir: outputs/metrics/load_longcycle_hourly
+
+lightgbm:
+  learning_rate: 0.03
+  num_leaves: 127
+  max_depth: -1
+  feature_fraction: 0.9
+  bagging_fraction: 0.9
+  bagging_freq: 4
+  objective: regression
+  metric: rmse
+  n_estimators: 4000
+  early_stopping_rounds: 200
+

@@ -1,0 +1,14 @@
+name: power_predict
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.9
+  - pandas>=1.5.0
+  - numpy>=1.23.0
+  - openpyxl>=3.1.0
+  - pyarrow>=10.0.0
+  - tqdm>=4.65.0
+  - pip
+  - pip:
+    - loguru>=0.7.0

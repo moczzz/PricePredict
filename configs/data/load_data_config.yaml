@@ -1,0 +1,14 @@
+# 负荷数据配置
+
+# 数据路径配置
+loader:
+  data_path: "data"  # 原始数据目录（全市场负荷数据、企业负荷数据）
+  external_data_path: "data/external"  # 外部数据目录（气温数据等）
+
+# 数据处理器配置
+processor:
+  missing_threshold: 0.5  # 缺失率阈值
+  outlier_method: "3sigma"  # 异常值检测方法: "3sigma" or "isolation_forest"
+
+# 输出目录
+output_dir: "processed/load_data"

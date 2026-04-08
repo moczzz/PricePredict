@@ -1,0 +1,19 @@
+{
+  "name": "price_da_vs_rt_direction",
+  "description": "D+1~D+4 日前日均价 vs 实时日均价 高低方向（二分类），LightGBM + XGBoost；默认纯电价特征（无能源/气温）",
+  "input_kind": "market_price_csv_xlsx_or_wide_parquet",
+  "default_features_table": "processed/features_engineered/price/prediction_table_da_vs_rt_price_only.parquet",
+  "default_source_models_dir": "models/price_models",
+  "bundle_models_dir": "price_da_vs_rt_bundle/models/current",
+  "target_prefix": "y_日前高于实时",
+  "model_files": [
+    "price_da_vs_rt_D+1_lgb.txt",
+    "price_da_vs_rt_D+1_xgb.json",
+    "price_da_vs_rt_D+2_lgb.txt",
+    "price_da_vs_rt_D+2_xgb.json",
+    "price_da_vs_rt_D+3_lgb.txt",
+    "price_da_vs_rt_D+3_xgb.json",
+    "price_da_vs_rt_D+4_lgb.txt",
+    "price_da_vs_rt_D+4_xgb.json"
+  ]
+}

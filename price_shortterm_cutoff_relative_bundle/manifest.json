@@ -1,0 +1,24 @@
+{
+  "name": "price_shortterm_cutoff_relative_stacked",
+  "description": "短周期日前电价 D+1~D+4（96 小时）cutoff-relative；Stage1 XGB(log) + Stage2 Ridge(D+3/4) + Bias 表(D+1/2)",
+  "time_col": "datetime",
+  "target_col_candidates": ["日前电价", "day_ahead_price", "price_da_true"],
+  "default_source_models_dir": "models/price_models/xgb_shortterm_hourly_cutoff_relative_stacked/current",
+  "bundle_models_dir": "price_shortterm_cutoff_relative_bundle/models/current",
+  "required_model_files": [
+    "meta.json",
+    "stage1_model.json",
+    "stage2_ridge.joblib",
+    "bias_table_dplus1_dplus2.csv"
+  ],
+  "training_defaults": {
+    "latency_days": 5,
+    "cutoff_hour": 12,
+    "oof_folds": 5,
+    "split_ratio": "6:2:2_by_reference_date"
+  },
+  "predict_horizon": {
+    "hours": 96,
+    "days_label": "D+1 ~ D+4"
+  }
+}

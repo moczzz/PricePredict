@@ -1,0 +1,28 @@
+{
+  "asof_ref": "2024-10-30",
+  "refs_total": 1057,
+  "refs_train": 634,
+  "refs_val": 211,
+  "refs_test": 212,
+  "refs_eval": 30,
+  "cutoff_rule": "D-5 12:00",
+  "feature_cols": [
+    "year",
+    "month",
+    "day",
+    "weekday",
+    "hour",
+    "day_of_year",
+    "week_of_year",
+    "season",
+    "is_holiday",
+    "is_weekend",
+    "is_workday",
+    "lag_7d",
+    "lag_14d",
+    "lag_28d",
+    "roll_mean_7d",
+    "roll_mean_30d",
+    "roll_std_7d"
+  ]
+}

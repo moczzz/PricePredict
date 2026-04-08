@@ -1,0 +1,21 @@
+# 电价数据处理配置
+
+loader:
+  data_path: "data"
+  # 全市场电价 Excel（6 个 sheet：2023/2024/2025 年 日前+实时）
+  price_excel: "2023-2025全市场电价数据.xlsx"
+  # 电价 Excel 表头行（0-based，第 5 行为列名，第 6 行为“频度”需跳过）
+  price_header_row: 4
+  price_skip_rows_after_header: 1
+  # 能源与电价原始数据（综合数据 sheet 含电价、燃煤/燃气/新能源容量与报价、煤价气价、负荷、检修、气象等）
+  energy_excel: "electric_price_raw_data.xlsx"
+  energy_sheet: "汇总数据"
+  energy_datetime_col: "日期+具体时段"
+
+processor:
+  missing_threshold: 0.5
+  outlier_method: "3sigma"
+  price_cap: null
+  fill_missing: "interpolate"
+
+output_dir: "processed/price_data"
